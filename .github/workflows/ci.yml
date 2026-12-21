@@ -128,3 +128,9 @@ jobs:
             tests/cf/wrangler.log
           retention-days: 7
           if-no-files-found: ignore
+
+  policy:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    uses: boelabs/ci/.github/workflows/policy.yml@f2d5779c88ec16f15448f8fd6b2c5c55a25651a3
