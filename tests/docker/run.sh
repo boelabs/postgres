@@ -8,7 +8,11 @@ set -e
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../.." && pwd)
 pg=${PG:-18}
-node=${NODE:-24}
+# Package managers can set NODE to the executable path rather than a Docker tag.
+case "${NODE:-}" in
+  ""|*/*|*\\*) node=24 ;;
+  *) node=$NODE ;;
+esac
 bun=${BUN:-1.4}
 image="boelabs-postgres-test:pg$pg-node$node-bun$bun"
 docker build -q -t "$image" --build-arg "PG=$pg" --build-arg "NODE=$node" --build-arg "BUN=$bun" "$here" > /dev/null

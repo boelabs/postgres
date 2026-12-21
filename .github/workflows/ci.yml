@@ -74,6 +74,11 @@ jobs:
         env:
           PG: ${{ matrix.postgres }}
           NODE: ${{ matrix.node }}
+      - name: Accept an executable path in NODE as set by pnpm
+        if: matrix.node == '24' && matrix.postgres == '18'
+        env:
+          NODE: 'C:\Program Files\nodejs\node.exe'
+        run: sh tests/docker/run.sh node -e 'require("node:assert").match(process.version, /^v24\./)'
 
   bun:
     name: Bun ${{ matrix.bun }} · PostgreSQL ${{ matrix.postgres }}
